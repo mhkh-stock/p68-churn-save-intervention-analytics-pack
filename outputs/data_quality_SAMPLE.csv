@@ -1,0 +1,25 @@
+rule,status,detail
+raw = clean + quarantine,PASS,2461 = 2400 + 61
+planted defect duplicate_case_id quarantined exactly,PASS,quarantined 14 vs planted 14
+planted defect invalid_risk_score quarantined exactly,PASS,quarantined 6 vs planted 6
+planted defect missing_offer_type quarantined exactly,PASS,quarantined 10 vs planted 10
+planted defect negative_price quarantined exactly,PASS,quarantined 7 vs planted 7
+planted defect repeat_churn_before_request quarantined exactly,PASS,quarantined 6 vs planted 6
+planted defect request_outside_window quarantined exactly,PASS,quarantined 5 vs planted 5
+planted defect unknown_plan quarantined exactly,PASS,quarantined 8 vs planted 8
+planted defect unsaved_with_repeat_churn quarantined exactly,PASS,quarantined 5 vs planted 5
+no extra quarantine reasons,PASS,"reasons ['duplicate_case_id', 'invalid_risk_score', 'missing_offer_type', 'negative_price', 'repeat_churn_before_request', 'request_outside_window', 'unknown_plan', 'unsaved_with_repeat_churn']"
+clean case_id unique,PASS,2400 unique of 2400
+clean plans known,PASS,"plans ['Basic', 'Family', 'Premium', 'Standard']"
+clean offers known,PASS,"offers ['discount_30_3mo', 'downgrade', 'no_offer_control', 'pause_2mo']"
+clean prices positive and equal plan list price,PASS,list prices from save_model.PLANS
+risk scores in 0-100,PASS,min 1 max 99
+request dates inside 2025-01-01..2025-09-30,PASS,2025-01-01..2025-09-30
+90-day window fully observed for every clean case,PASS,last request + 90 days <= 2025-12-31 observation end
+unsaved cases have no repeat churn,PASS,repeat churn only defined after a save
+survival flags nested 30 >= 60 >= 90,PASS,retained at 90 implies retained at 60 and 30
+retained 90d + repeat churn = saves,PASS,619 + 232 = 851 saves
+gross = collected + concession per case,PASS,identity holds to rounding
+net = collected - handling per case,PASS,concession never subtracted twice
+all four offer arms present incl. no-offer control,PASS,"arms ['discount_30_3mo', 'downgrade', 'no_offer_control', 'pause_2mo']"
+every risk band x offer cell populated,PASS,"3 bands x 4 offers, standardisation defined"

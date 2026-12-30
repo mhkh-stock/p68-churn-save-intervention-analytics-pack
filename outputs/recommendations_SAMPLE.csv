@@ -1,0 +1,6 @@
+rank,recommendation,basis,value_pkr,assumption
+1,"Judge offers on risk-standardised save rate and net value per case, never raw save rate (assignment is not random)",Standardised comparison vs no-offer control,,Risk band captures the main selection; unobserved differences remain (see method)
+2,"Keep pause as first offer for low-usage/moving reasons; its concession is deferred billing, not a price cut",Pause adjusted save rate 41.58% vs control 21.28%,-6478.969999999999,90-day window; paused months collect PKR 0
+3,Cap discount saves: highest repeat churn inside 90 days; test a smaller discount or downgrade-first for price cases,"Discount repeat churn 36.52% of saves, concession/save PKR 840",298965.89,Concession = list value minus collected revenue over survived period
+4,Use downgrade for price cases on Premium/Family before discounting; it keeps a paying plan at lower MRR,Downgrade adjusted net/case PKR 422 vs discount PKR 456,133423.16,Downgraded plan held for the 90-day window
+5,Fix the save-desk extract: quarantine rules as code on every export; log offer eligibility and assignment reason,61 defective rows quarantined of 2461 raw,,Assignment logging enables a real randomised holdout next quarter

@@ -1,0 +1,5 @@
+offer_type,offer_label,terms,month1_billing,day90_billing
+discount_30_3mo,Discount 30% x 3 months,30% off list price for 3 months,70% of list,70% of list (month 3)
+pause_2mo,Pause 2 months,"Billing paused 2 months, then full price",PKR 0,100% of list
+downgrade,Downgrade plan,Move to next lower plan at its list price,Lower plan list,Lower plan list
+no_offer_control,No offer (control),No save offer; customer may still stay,100% of list if saved,100% of list

@@ -1,0 +1,9 @@
+defect,planted_rows
+duplicate_case_id,14
+invalid_risk_score,6
+missing_offer_type,10
+negative_price,7
+repeat_churn_before_request,6
+request_outside_window,5
+unknown_plan,8
+unsaved_with_repeat_churn,5
